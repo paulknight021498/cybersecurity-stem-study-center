@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive SNHU Cybersecurity and STEM study guide with flashcards and review tools.">
+<title>Cybersecurity & STEM | Study Center</title>
+<style>
+:root{--navy:#0b1830;--navy2:#122746;--blue:#2f78c4;--cyan:#63d5e5;--ink:#17243a;--muted:#617087;--paper:#f4f7fb;--white:#fff;--line:#e1e8f0;--green:#16856b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:34px max(22px,calc((100vw - 1120px)/2)) 42px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff22;border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.brand{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:#a9d8ee;font-weight:750}
+h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.08;max-width:720px;margin:17px 0 12px;letter-spacing:-.04em}
+header p{max-width:660px;color:#d4e1ef;margin:0;font-size:1.05rem}
+.header-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.pill{border:1px solid #ffffff38;border-radius:999px;padding:5px 12px;color:#e5f1fa;font-size:.82rem}
+nav{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav-inner{max-width:1120px;margin:auto;padding:0 22px;display:flex;gap:8px;overflow:auto}
+nav a{color:#53647b;text-decoration:none;padding:14px 12px;white-space:nowrap;font-weight:650;font-size:.9rem;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus{color:var(--blue);border-color:var(--blue)}
+main{max-width:1120px;margin:32px auto;padding:0 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 18px}
+.eyebrow{color:var(--blue);font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+h2{font-size:1.7rem;line-height:1.2;letter-spacing:-.025em;margin:4px 0}
+.sub{color:var(--muted);margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.stat,.panel,.info-card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 20px #12274608}
+.stat strong{display:block;font-size:1.65rem;color:var(--navy);line-height:1.2}.stat span{color:var(--muted);font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.info-card h3{margin:0 0 7px;font-size:1rem}.info-card p{margin:0;color:var(--muted);font-size:.94rem}
+.panel{padding:22px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 15px;font-weight:700;transition:.15s}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #63d5e5;outline-offset:2px}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf1f8;color:var(--navy)}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+button:hover{transform:translateY(-1px);filter:brightness(.97)}
+.progress-wrap{height:8px;background:#e8edf4;border-radius:20px;overflow:hidden;margin:12px 0 5px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .25s}
+.progress-label{font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between}
+.deck-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:12px 0}
+.flashcard{width:100%;min-height:260px;perspective:1000px;background:transparent;padding:0;text-align:left}
+.flip-inner{position:relative;min-height:260px;transition:transform .55s;transform-style:preserve-3d}
+.flashcard.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid #dce6f1;background:linear-gradient(145deg,#fff,#f5f9fd);box-shadow:0 12px 30px #12274612}
+.face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#eff9fb,#fff)}
+.face-label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:13px}
+.face h3{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.3;max-width:700px;margin:0}
+.tap-hint{color:var(--muted);font-size:.83rem;margin-top:20px}
+.deck-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.deck-actions .group{display:flex;gap:8px;flex-wrap:wrap}
+.counter{font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums}
+.note{border-left:4px solid #e2a93b;background:#fff8e9;padding:14px 16px;border-radius:8px;color:#684d1c;margin:18px 0}
+footer{background:var(--navy);color:#c9d7e8;margin-top:50px;padding:26px 22px;text-align:center;font-size:.87rem}
+footer a{color:#8edbea}
+@media(max-width:700px){main{margin:20px auto}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:1.35rem}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.panel{padding:15px}.face{padding:22px}.flashcard,.flip-inner{min-height:290px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Southern New Hampshire University • Learning Resources</div>
+  <h1>Cybersecurity &amp; STEM<br>Study Center</h1>
+  <p>A focused learning companion for online learning fundamentals, STEM skills, and cybersecurity career readiness.</p>
+  <div class="header-meta"><span class="pill">Interactive flashcards</span><span class="pill">17 review questions</span><span class="pill">Mobile friendly</span></div>
+</header>
+<nav><div class="nav-inner">
+<a href="#overview">Overview</a><a href="#snhu">SNHU Fundamentals</a><a href="#stem">STEM &amp; Careers</a><a href="#flashcards">Flashcards</a><a href="#resources">Opportunities</a>
+</div></nav>
+<main>
+<section id="overview">
+ <div class="section-head"><div><div class="eyebrow">Your learning dashboard</div><h2>Build knowledge. Practice recall.</h2><p class="sub">Use the guide to review key concepts and check what you remember.</p></div></div>
+ <div class="stats">
+  <div class="stat"><strong>17</strong><span>Flashcards to review</span></div>
+  <div class="stat"><strong>2</strong><span>Core learning sections</span></div>
+  <div class="stat"><strong>Self-paced</strong><span>Study on your schedule</span></div>
+ </div>
+</section>
+<section id="snhu">
+ <div class="section-head"><div><div class="eyebrow">Section 01</div><h2>SNHU Online Learning Fundamentals</h2><p class="sub">Five learning objectives from the supplied SNHU orientation notes.</p></div></div>
+ <div class="panel"><ol><li>Navigate the online learning environment.</li><li>Connect with relevant university support services.</li><li>Engage in the peer learning community and SNHU social media to meet, interact, and collaborate with peers.</li><li>Acclimate to the academic and social environment of Southern New Hampshire University.</li><li>Identify opportunities to increase readiness for online learning at SNHU.</li></ol></div>
+</section>
+<section id="stem">
+ <div class="section-head"><div><div class="eyebrow">Section 02</div><h2>STEM &amp; Cybersecurity Career Readiness</h2><p class="sub">Skills, learning approaches, and opportunities highlighted in the supplied material.</p></div></div>
+ <div class="grid"><article class="info-card"><h3>Critical thinking and problem-solving</h3><p>STEM learning develops the ability to solve problems, evaluate evidence, and interpret information.</p></article><article class="info-card"><h3>Experiential learning</h3><p>Project-based, collaborative, hands-on learning connects course content with real-world applications.</p></article><article class="info-card"><h3>Computational thinking</h3><p>A structured, logical approach to understanding problems and developing solutions.</p></article><article class="info-card"><h3>Persistence and confidence</h3><p>Persistence, resourcefulness, and confidence help students continue through difficult new concepts.</p></article><article class="info-card"><h3>Seeking support</h3><p>Students are encouraged to seek help from peers, instructors, academic support resources, tutoring, and advisors.</p></article><article class="info-card"><h3>Getting involved</h3><p>Clubs, honor societies, volunteering, competitions, and community activities can help students gain experience and build connections.</p></article></div>
+ <div class="note"><strong>Historical statistics — use with context.</strong><br>
+The supplied guide reports projections of 10.8% STEM job growth and 7.4% non-STEM job growth through 2026, plus a reported 26% wage difference. These figures are attributed in the source to 2019 BLS information. They are historical figures, not current labor-market forecasts.</div>
+</section>
+<section id="flashcards">
+ <div class="section-head"><div><div class="eyebrow">Active recall</div><h2>Interactive flashcards</h2><p class="sub">Think through the question, then tap the card to reveal the answer.</p></div></div>
+ <div class="panel">
+  <div class="controls">
+   <label for="filter"><strong>Study set</strong></label>
+   <select id="filter"><option value="All">All flashcards (17)</option><option value="SNHU Online Learning">SNHU Online Learning (5)</option><option value="STEM &amp; Career Readiness">STEM &amp; Career Readiness (12)</option></select>
+   <button class="secondary" id="shuffle">Shuffle</button>
+   <button class="ghost" id="reset">Reset progress</button>
+  </div>
+  <div class="progress-label"><span id="progressText">0 of 17 marked known</span><span id="percent">0%</span></div>
+  <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+  <div class="deck-top"><span class="counter" id="counter">Card 1 of 17</span><span class="pill" style="background:#edf4fb;color:#355b83;border:0" id="category">SNHU Online Learning</span></div>
+  <button class="flashcard" id="card" aria-label="Flashcard. Tap to reveal answer." aria-pressed="false">
+   <div class="flip-inner">
+    <div class="face front"><div class="face-label">Question</div><h3 id="question"></h3><div class="tap-hint">Tap or press Enter to reveal the answer</div></div>
+    <div class="face back"><div class="face-label">Answer</div><h3 id="answer"></h3><div class="tap-hint">Tap to return to the question</div></div>
+   </div>
+  </button>
+  <div class="deck-actions">
+   <div class="group"><button class="secondary" id="prev">← Previous</button><button class="secondary" id="next">Next →</button></div>
+   <span class="counter">How did you do?</span>
+   <div class="group"><button class="ghost" id="missed">✕ Review again</button><button class="primary" id="known">✓ I know this</button></div>
+  </div>
+ </div>
+</section>
+<section id="resources">
+ <div class="section-head"><div><div class="eyebrow">Explore &amp; participate</div><h2>Cybersecurity and STEM opportunities</h2><p class="sub">Programs and activities mentioned in the supplied guide.</p></div></div>
+ <div class="grid"><article class="info-card"><h3>National Cyber League (NCL)</h3><p>A cybersecurity competition using capture-the-flag challenges.</p></article><article class="info-card"><h3>Cyberleague</h3><p>An opportunity to develop cybersecurity knowledge and connect with others.</p></article><article class="info-card"><h3>Amazon Web Services (AWS) Jam</h3><p>Competitions intended to build AWS skills, strengthen a résumé, and support networking.</p></article><article class="info-card"><h3>Other experiential opportunities</h3><p>Certifications, badges, service learning, civic engagement, micro-credentials, citizen-science projects, and volunteering.</p></article></div>
+</section>
+<section>
+ <div class="section-head"><div><div class="eyebrow">Study reference</div><h2>Source notes</h2></div></div>
+ <div class="panel">
+  <p><strong>Primary material:</strong> Learner-provided SNHU orientation and STEM passages, organized in the supplied Cybersecurity &amp; STEM Study Guide.</p>
+  <p><strong>Statistics reference listed in the guide:</strong> U.S. Bureau of Labor Statistics (2019), <em>Fastest Growing Occupations</em>.</p>
+  <p><a href="https://www.bls.gov/ooh/fastest-growing.htm" target="_blank" rel="noopener">Visit the BLS Occupational Outlook Handbook</a>. The historical statistics above have not been independently updated in this study guide.</p>
+ </div>
+</section>
+</main>
+<footer>Cybersecurity &amp; STEM Study Center <span aria-hidden="true">•</span> SNHU learning companion<br>Prepared as a personal study resource from learner-supplied notes.</footer>
+<script>
+const cards = [{"q": "What is the first online learning objective?", "a": "Navigate the online learning environment.", "section": "SNHU Online Learning"}, {"q": "Why connect with university support services?", "a": "To access relevant academic and student support.", "section": "SNHU Online Learning"}, {"q": "How can students build peer relationships?", "a": "Engage in peer communities and SNHU social media.", "section": "SNHU Online Learning"}, {"q": "What does acclimating to SNHU mean?", "a": "Becoming familiar with its academic and social environment.", "section": "SNHU Online Learning"}, {"q": "What is online learning readiness?", "a": "Identifying ways to improve preparation for online study.", "section": "SNHU Online Learning"}, {"q": "What does STEM stand for?", "a": "Science, Technology, Engineering, and Mathematics.", "section": "STEM & Career Readiness"}, {"q": "What critical skills does STEM develop?", "a": "Problem-solving, evaluating evidence, and interpreting information.", "section": "STEM & Career Readiness"}, {"q": "What was the projected STEM job growth through 2026?", "a": "10.8%, according to the supplied 2019 BLS information.", "section": "STEM & Career Readiness"}, {"q": "What was the projected non-STEM job growth?", "a": "7.4%, according to the supplied 2019 BLS information.", "section": "STEM & Career Readiness"}, {"q": "What wage advantage did STEM workers have?", "a": "Approximately 26% more than non-STEM counterparts.", "section": "STEM & Career Readiness"}, {"q": "What is experiential learning?", "a": "Hands-on learning connecting course material to real-world applications.", "section": "STEM & Career Readiness"}, {"q": "Why is self-confidence important in STEM?", "a": "It helps students persist through challenges and difficult concepts.", "section": "STEM & Career Readiness"}, {"q": "Who can SNHU students ask for academic support?", "a": "Peers, instructors, academic support resources, and advisors.", "section": "STEM & Career Readiness"}, {"q": "What is the National Cyber League?", "a": "A cybersecurity competition featuring capture-the-flag challenges.", "section": "STEM & Career Readiness"}, {"q": "What can AWS Jam competitions help students develop?", "a": "AWS skills, résumés, and professional networking.", "section": "STEM & Career Readiness"}, {"q": "What is computational thinking?", "a": "A way of approaching problems logically to develop solutions.", "section": "STEM & Career Readiness"}, {"q": "Why should STEM students get involved in their communities?", "a": "To gain experience, develop skills, and build professional connections.", "section": "STEM & Career Readiness"}];
+let active = cards.map((_,i)=>i), index=0, known=new Set(), flipped=false;
+const $ = id=>document.getElementById(id);
+function render(){
+ if(!active.length){$('question').textContent="No cards in this set."; $('answer').textContent=""; $('counter').textContent="No cards"; $('category').textContent=""; return;}
+ const c=cards[active[index]];
+ $('question').textContent=c.q; $('answer').textContent=c.a; $('category').textContent=c.section;
+ $('counter').textContent=`Card ${index+1} of ${active.length}`;
+ $('card').classList.toggle('flipped',flipped); $('card').setAttribute('aria-pressed',String(flipped));
+ const total=cards.length, n=known.size, pct=Math.round(n/total*100);
+ $('progressText').textContent=`${n} of ${total} marked known`; $('percent').textContent=pct+'%'; $('progressBar').style.width=pct+'%';
+}
+function flip(){flipped=!flipped;render()}
+function move(d){index=(index+d+active.length)%active.length;flipped=false;render()}
+function filter(){const f=$('filter').value;active=cards.map((c,i)=>({c,i})).filter(x=>f==='All'||x.c.section===f).map(x=>x.i);index=0;flipped=false;render()}
+$('card').addEventListener('click',flip);
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+$('prev').onclick=()=>move(-1); $('next').onclick=()=>move(1);
+$('known').onclick=()=>{known.add(active[index]);move(1)};
+$('missed').onclick=()=>{known.delete(active[index]);move(1)};
+$('filter').onchange=filter;
+$('shuffle').onclick=()=>{for(let i=active.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[active[i],active[j]]=[active[j],active[i]]}index=0;flipped=false;render()};
+$('reset').onclick=()=>{known.clear();filter()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);if(e.key==='Escape'&&flipped)flip()});
+render();
+</script>
+</body></html>
